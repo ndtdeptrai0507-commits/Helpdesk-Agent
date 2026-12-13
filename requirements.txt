@@ -1,3 +1,5 @@
 pydantic>=2.5
+# Giao diện chat (app.py):
+streamlit>=1.40
 # Chỉ cần khi chạy model thật (--real):
 openai>=1.40

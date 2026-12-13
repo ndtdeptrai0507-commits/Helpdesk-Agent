@@ -41,7 +41,9 @@ helpdesk-agent/
 │   ├── intent.py         # Tính năng 1: schema Pydantic + phân loại ý định
 │   ├── tools.py          # Tính năng 2: Tool tra đơn hàng, tra tồn kho (chỉ đọc)
 │   └── agent.py          # vòng lặp agent + ngân sách bước + bộ phát hiện lặp
+├── app.py                # giao diện chat (Streamlit)
 ├── run_buoi1.py          # chạy 3 câu hỏi mẫu, ghi runs/buoi1.txt
+├── docs/giao-dien.png    # ảnh chụp giao diện
 └── runs/
     └── buoi1.txt         # output Lab Buổi 1
 ```
@@ -61,8 +63,20 @@ python -m helpdesk.intent          # thử riêng phần phân loại ý định
 python -m helpdesk.tools           # thử riêng 2 Tool
 ```
 
+## Giao diện chat
+
+```bash
+streamlit run app.py               # mở http://localhost:8501, dừng bằng Ctrl + C
+```
+
+![Giao diện chat của Helpdesk Agent](docs/giao-dien.png)
+
+Thanh bên trái chỉnh được ngân sách bước và bật/tắt bộ phát hiện lặp; mỗi câu trả lời có nút xem trace (agent đã gọi Tool nào, nhận gì, dừng vì sao).
+
+## Model giả và model thật
+
 Mặc định agent chạy với **model giả lập** (luật cố định, không cần mạng, không cần API key).
-Muốn dùng model thật: copy `.env.example` thành `.env`, điền `OPENROUTER_API_KEY`, rồi thêm `--real` vào lệnh, ví dụ `python run_buoi1.py --real`.
+Muốn dùng model thật: copy `.env.example` thành `.env`, điền `OPENROUTER_API_KEY`, rồi thêm `--real` vào lệnh, ví dụ `python run_buoi1.py --real` hoặc `streamlit run app.py -- --real`.
 
 ## Lab Buổi 1: Helpdesk Agent tối thiểu
 
