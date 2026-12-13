@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Bí mật (API key): KHÔNG BAO GIỜ commit file này
+.env
+
+# File rác của macOS
+.DS_Store
+Icon?
