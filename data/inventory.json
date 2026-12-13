@@ -1,0 +1,12 @@
+[
+  {"sku": "YS-RUN-01", "name": "Yên Run 01", "category": "giày chạy bộ", "price_vnd": 1290000,
+   "stock": {"39": 4, "40": 6, "41": 2, "42": 0, "43": 3}},
+  {"sku": "YS-WALK-02", "name": "Yên Walk 02", "category": "giày đi bộ", "price_vnd": 890000,
+   "stock": {"38": 5, "39": 0, "40": 7, "41": 3, "42": 4}},
+  {"sku": "YS-COURT-03", "name": "Yên Court 03", "category": "sneaker trắng", "price_vnd": 990000,
+   "stock": {"36": 3, "37": 5, "38": 2, "39": 0, "40": 1}},
+  {"sku": "YS-TRAIL-04", "name": "Yên Trail 04", "category": "giày chạy trail", "price_vnd": 1590000,
+   "stock": {"40": 0, "41": 0, "42": 0, "43": 0}, "restock_date": "2026-12-20"},
+  {"sku": "YS-KIDS-05", "name": "Yên Kids 05", "category": "giày trẻ em", "price_vnd": 590000,
+   "stock": {"28": 4, "30": 6, "32": 0, "34": 2}}
+]

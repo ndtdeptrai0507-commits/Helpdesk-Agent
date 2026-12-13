@@ -1,0 +1,54 @@
+{
+  "YS1024": {
+    "customer": "Nguyễn Minh Anh",
+    "phone": "0901234567",
+    "status": "dang_giao",
+    "carrier": "GHN",
+    "order_date": "2026-12-10",
+    "eta": "2026-12-15",
+    "items": [{"sku": "YS-RUN-01", "name": "Yên Run 01", "size": "41", "qty": 1}],
+    "total_vnd": 1290000
+  },
+  "YS1027": {
+    "customer": "Trần Quốc Bảo",
+    "phone": "0912345678",
+    "status": "da_giao",
+    "carrier": "GHTK",
+    "order_date": "2026-12-05",
+    "delivered_at": "2026-12-09",
+    "items": [{"sku": "YS-WALK-02", "name": "Yên Walk 02", "size": "41", "qty": 1}],
+    "total_vnd": 890000
+  },
+  "YS1031": {
+    "customer": "Lê Thu Hà",
+    "phone": "0987654321",
+    "status": "dang_giao",
+    "carrier": "TốcHành Express",
+    "order_date": "2026-12-06",
+    "eta": "2026-12-11",
+    "items": [{"sku": "YS-COURT-03", "name": "Yên Court 03", "size": "38", "qty": 1}],
+    "total_vnd": 990000
+  },
+  "YS1035": {
+    "customer": "Phạm Gia Huy",
+    "phone": "0933111222",
+    "status": "cho_xac_nhan",
+    "carrier": "GHN",
+    "order_date": "2026-12-13",
+    "eta": "2026-12-17",
+    "items": [
+      {"sku": "YS-KIDS-05", "name": "Yên Kids 05", "size": "30", "qty": 1},
+      {"sku": "YS-WALK-02", "name": "Yên Walk 02", "size": "40", "qty": 1}
+    ],
+    "total_vnd": 1480000
+  },
+  "YS1040": {
+    "customer": "Võ Ngọc Lan",
+    "phone": "0977888999",
+    "status": "da_huy",
+    "carrier": "GHTK",
+    "order_date": "2026-12-08",
+    "items": [{"sku": "YS-TRAIL-04", "name": "Yên Trail 04", "size": "40", "qty": 1}],
+    "total_vnd": 1590000
+  }
+}
