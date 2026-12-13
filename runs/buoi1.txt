@@ -1,0 +1,42 @@
+Helpdesk Agent · Yên Sneaker · Lab Buổi 1
+mode: OFFLINE fake model | ngân sách: 6 bước | phát hiện lặp: mỗi action tối đa 2 lần
+chạy lúc: 2026-12-13 16:57:59
+
+=== Câu 1: Chào shop, đơn YS1024 của mình giao tới đâu rồi? SĐT mình 0901 234 567
+  intent : {"intent":"order_status","order_id":"YS1024","phone":"0901234567"}
+  step 1: lookup_order({"order_id": "YS1024", "phone": "0901234567"}) -> {"ok": true, "order_id": "YS1024", "status": "dang_giao", "status_text": "Đang giao", "items": [{"sku": "YS-RUN-01", "name": "Yên Run 01", "size": "41", "qty": 1}], "total_vnd": 1290000, "carrier": "GHN", "eta": "2026-12-15", "delivered_at": null, "phone_masked": "090****567"}
+  step 2: model trả lời (không gọi Tool)
+  => XONG | 2 bước
+  Trả lời khách: Đơn YS1024 (Yên Run 01 size 41 x1) đang được GHN giao, dự kiến tới ngày 2026-12-15.
+
+=== Câu 2: Giày Yên Run 01 size 42 còn hàng không shop?
+  intent : {"intent":"stock_check","order_id":null,"phone":null}
+  step 1: check_inventory({"product": "yen run 01", "size": "42"}) -> {"ok": true, "sku": "YS-RUN-01", "name": "Yên Run 01", "price_vnd": 1290000, "available_sizes": ["39", "40", "41", "43"], "size": "42", "in_stock": 0}
+  step 2: model trả lời (không gọi Tool)
+  => XONG | 2 bước
+  Trả lời khách: Yên Run 01 size 42 hiện đã hết hàng. Các size còn: 39, 40, 41, 43.
+
+=== Câu 3: Đơn YS1031 sao mãi chưa tới vậy, kiểm tra giúp mình với
+  intent : {"intent":"order_status","order_id":"YS1031","phone":null}
+  step 1: lookup_order({"order_id": "YS1031"}) -> {"ok": false, "error": "API hãng vận chuyển TốcHành Express không phản hồi (timeout)", "retryable": true, "hint": "Lỗi tạm thời phía hãng vận chuyển. Nếu vẫn lỗi, báo khách và chuyển nhân viên."}
+  step 2: lookup_order({"order_id": "YS1031"}) -> {"ok": false, "error": "API hãng vận chuyển TốcHành Express không phản hồi (timeout)", "retryable": true, "hint": "Lỗi tạm thời phía hãng vận chuyển. Nếu vẫn lỗi, báo khách và chuyển nhân viên."}
+  step 3: lookup_order({"order_id": "YS1031"}) -> CHẶN, không chạy
+  => DỪNG: phát hiện lặp -> chuyển nhân viên | 3 bước | lý do: lookup_order({"order_id": "YS1031"}) bị gọi lần thứ 3
+  Trả lời khách: Xin lỗi bạn, Yên chưa xử lý được yêu cầu này ngay lúc này. Yên đã chuyển cho nhân viên, bạn sẽ được liên hệ sớm (8:00-21:00).
+
+=== Đối chứng: chạy lại câu 3 khi TẮT bộ phát hiện lặp (chỉ còn ngân sách bước)
+  intent : {"intent":"order_status","order_id":"YS1031","phone":null}
+  step 1: lookup_order({"order_id": "YS1031"}) -> {"ok": false, "error": "API hãng vận chuyển TốcHành Express không phản hồi (timeout)", "retryable": true, "hint": "Lỗi tạm thời phía hãng vận chuyển. Nếu vẫn lỗi, báo khách và chuyển nhân viên."}
+  step 2: lookup_order({"order_id": "YS1031"}) -> {"ok": false, "error": "API hãng vận chuyển TốcHành Express không phản hồi (timeout)", "retryable": true, "hint": "Lỗi tạm thời phía hãng vận chuyển. Nếu vẫn lỗi, báo khách và chuyển nhân viên."}
+  step 3: lookup_order({"order_id": "YS1031"}) -> {"ok": false, "error": "API hãng vận chuyển TốcHành Express không phản hồi (timeout)", "retryable": true, "hint": "Lỗi tạm thời phía hãng vận chuyển. Nếu vẫn lỗi, báo khách và chuyển nhân viên."}
+  step 4: lookup_order({"order_id": "YS1031"}) -> {"ok": false, "error": "API hãng vận chuyển TốcHành Express không phản hồi (timeout)", "retryable": true, "hint": "Lỗi tạm thời phía hãng vận chuyển. Nếu vẫn lỗi, báo khách và chuyển nhân viên."}
+  step 5: lookup_order({"order_id": "YS1031"}) -> {"ok": false, "error": "API hãng vận chuyển TốcHành Express không phản hồi (timeout)", "retryable": true, "hint": "Lỗi tạm thời phía hãng vận chuyển. Nếu vẫn lỗi, báo khách và chuyển nhân viên."}
+  step 6: lookup_order({"order_id": "YS1031"}) -> {"ok": false, "error": "API hãng vận chuyển TốcHành Express không phản hồi (timeout)", "retryable": true, "hint": "Lỗi tạm thời phía hãng vận chuyển. Nếu vẫn lỗi, báo khách và chuyển nhân viên."}
+  => DỪNG: hết ngân sách -> chuyển nhân viên | 6 bước | lý do: dùng hết 6 bước mà chưa có câu trả lời
+  Trả lời khách: Xin lỗi bạn, Yên chưa xử lý được yêu cầu này ngay lúc này. Yên đã chuyển cho nhân viên, bạn sẽ được liên hệ sớm (8:00-21:00).
+
+=== Tóm tắt
+  Câu 1: done             2 bước  intent=order_status
+  Câu 2: done             2 bước  intent=stock_check
+  Câu 3: loop_detected    3 bước  intent=order_status
+  Đối chứng câu 3 (không phát hiện lặp): budget_exhausted, 6 bước

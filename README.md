@@ -24,3 +24,58 @@ Project của môn *Agentic Engineering*: lab của 5 buổi xây dần chính A
 | 5 | Khiếu nại, muốn gặp nhân viên | `complaint` | "Giao trễ cả tuần rồi, cho mình gặp quản lý!" | Ghi nhận, chuyển nhân viên thật |
 
 Tin nhắn không thuộc 5 loại trên được gán intent `other` và chuyển cho nhân viên.
+
+## Cấu trúc repo
+
+```
+helpdesk-agent/
+├── README.md
+├── requirements.txt
+├── .env.example          # mẫu file .env (API key) khi chạy model thật
+├── data/
+│   ├── orders.json       # đơn hàng giả
+│   └── inventory.json    # tồn kho giả theo size
+├── helpdesk/
+│   ├── llm.py            # lớp bọc LLM: model giả (mặc định) hoặc model thật (--real)
+│   ├── text.py           # bỏ dấu tiếng Việt
+│   ├── intent.py         # Tính năng 1: schema Pydantic + phân loại ý định
+│   ├── tools.py          # Tính năng 2: Tool tra đơn hàng, tra tồn kho (chỉ đọc)
+│   └── agent.py          # vòng lặp agent + ngân sách bước + bộ phát hiện lặp
+├── run_buoi1.py          # chạy 3 câu hỏi mẫu, ghi runs/buoi1.txt
+└── runs/
+    └── buoi1.txt         # output Lab Buổi 1
+```
+
+## Cài đặt và chạy
+
+Yêu cầu: Python 3.10 trở lên.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+python run_buoi1.py                # 3 câu hỏi mẫu -> runs/buoi1.txt
+python -m helpdesk.agent "Đơn YS1024 của mình giao tới đâu rồi?"   # hỏi 1 câu bất kỳ
+python -m helpdesk.intent          # thử riêng phần phân loại ý định
+python -m helpdesk.tools           # thử riêng 2 Tool
+```
+
+Mặc định agent chạy với **model giả lập** (luật cố định, không cần mạng, không cần API key).
+Muốn dùng model thật: copy `.env.example` thành `.env`, điền `OPENROUTER_API_KEY`, rồi thêm `--real` vào lệnh, ví dụ `python run_buoi1.py --real`.
+
+## Lab Buổi 1: Helpdesk Agent tối thiểu
+
+| # | Yêu cầu | Nằm ở đâu |
+|---|---|---|
+| 1 | Doanh nghiệp hư cấu + 5 loại yêu cầu | README này |
+| 2 | Schema Pydantic phân loại ý định: `intent`, `order_id`, `phone` | `helpdesk/intent.py` |
+| 3 | 2 Tool đọc trên dữ liệu giả JSON: tra đơn hàng, tra tồn kho | `helpdesk/tools.py`, `data/` |
+| 4 | Vòng lặp có ngân sách bước (`MAX_STEPS = 6`) và bộ phát hiện lặp (`MAX_REPEATS = 2`) | `helpdesk/agent.py` |
+| 5 | Chạy 3 câu hỏi mẫu, lưu output | `run_buoi1.py` → `runs/buoi1.txt` |
+
+Ba câu hỏi mẫu trong `runs/buoi1.txt`:
+1. Hỏi đơn YS1024 → Tool tra đơn → trả lời, **dừng vì xong** sau 2 bước.
+2. Hỏi Yên Run 01 size 42 → Tool tra tồn kho → báo hết size 42, gợi ý size còn hàng.
+3. Hỏi đơn YS1031 (API hãng vận chuyển giả lập bị timeout) → model gọi lại y hệt → **bộ phát hiện lặp chặn ở lần thứ 3**, chuyển nhân viên.
+   Đối chứng: tắt bộ phát hiện lặp thì agent đốt hết ngân sách 6 bước mới dừng.
