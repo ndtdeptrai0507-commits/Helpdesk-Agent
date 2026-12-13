@@ -1,0 +1,3 @@
+pydantic>=2.5
+# Chỉ cần khi chạy model thật (--real):
+openai>=1.40
